@@ -1,0 +1,1609 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Espelho do Futuro - Quiz</title>
+
+<style>
+
+/* ================================
+   CONFIGURAÇÕES GERAIS
+================================ */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+
+    min-height:100vh;
+
+    background:
+    radial-gradient(circle at top,#182b63,#070b19 60%);
+
+    color:white;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    padding:20px;
+
+}
+
+.container{
+
+    width:100%;
+    max-width:850px;
+
+}
+
+
+/* ================================
+   TÍTULO
+================================ */
+
+.titulo{
+
+    text-align:center;
+    margin-bottom:25px;
+
+}
+
+.titulo h1{
+
+    font-size:36px;
+    margin-bottom:8px;
+
+}
+
+.titulo p{
+
+    color:#b9c5e8;
+
+}
+
+
+/* ================================
+   CAIXA
+================================ */
+
+.quiz-box{
+
+    background:rgba(255,255,255,0.08);
+
+    border:1px solid rgba(255,255,255,0.15);
+
+    backdrop-filter:blur(15px);
+
+    border-radius:25px;
+
+    padding:30px;
+
+    box-shadow:
+    0 20px 50px rgba(0,0,0,0.35);
+
+}
+
+
+/* ================================
+   PROGRESSO
+================================ */
+
+.progresso{
+
+    width:100%;
+
+    height:8px;
+
+    background:#202b4d;
+
+    border-radius:20px;
+
+    overflow:hidden;
+
+    margin-bottom:25px;
+
+}
+
+.progresso-barra{
+
+    height:100%;
+
+    width:12.5%;
+
+    background:
+    linear-gradient(90deg,#4facfe,#00f2fe);
+
+    transition:0.4s;
+
+}
+
+
+/* ================================
+   PERGUNTAS
+================================ */
+
+.pergunta-numero{
+
+    color:#7ddcff;
+
+    font-size:14px;
+
+    margin-bottom:10px;
+
+    font-weight:bold;
+
+}
+
+.pergunta{
+
+    font-size:25px;
+
+    margin-bottom:22px;
+
+}
+
+.alternativas{
+
+    display:grid;
+
+    gap:13px;
+
+}
+
+.alternativa{
+
+    width:100%;
+
+    border:1px solid rgba(255,255,255,0.15);
+
+    background:rgba(255,255,255,0.06);
+
+    color:white;
+
+    padding:17px;
+
+    border-radius:15px;
+
+    text-align:left;
+
+    font-size:16px;
+
+    cursor:pointer;
+
+    transition:0.25s;
+
+}
+
+.alternativa:hover{
+
+    background:rgba(79,172,254,0.18);
+
+    border-color:#4facfe;
+
+    transform:translateY(-2px);
+
+}
+
+.alternativa.selecionada{
+
+    background:rgba(79,172,254,0.25);
+
+    border:2px solid #4facfe;
+
+}
+
+
+/* ================================
+   BOTÕES
+================================ */
+
+.botao{
+
+    margin-top:25px;
+
+    width:100%;
+
+    padding:16px;
+
+    border:none;
+
+    border-radius:15px;
+
+    background:
+    linear-gradient(90deg,#4facfe,#00f2fe);
+
+    color:#06101f;
+
+    font-size:17px;
+
+    font-weight:bold;
+
+    cursor:pointer;
+
+    transition:0.25s;
+
+}
+
+.botao:hover{
+
+    transform:scale(1.02);
+
+}
+
+.botao:disabled{
+
+    opacity:0.4;
+
+    cursor:not-allowed;
+
+    transform:none;
+
+}
+
+
+/* ================================
+   RESULTADO
+================================ */
+
+#resultado{
+
+    display:none;
+
+    text-align:center;
+
+}
+
+.icone-resultado{
+
+    font-size:70px;
+
+    margin-bottom:10px;
+
+}
+
+#resultado h2{
+
+    font-size:30px;
+
+    margin-bottom:10px;
+
+}
+
+#profissaoPrincipal{
+
+    color:#66ddff;
+
+    font-size:28px;
+
+    margin:15px 0;
+
+}
+
+.descricao{
+
+    color:#cbd5f0;
+
+    line-height:1.6;
+
+    margin-bottom:25px;
+
+}
+
+.lista-resultados{
+
+    display:grid;
+
+    gap:12px;
+
+    margin-top:20px;
+
+}
+
+.resultado-profissao{
+
+    background:rgba(255,255,255,0.07);
+
+    border:1px solid rgba(255,255,255,0.12);
+
+    border-radius:15px;
+
+    padding:15px;
+
+    text-align:left;
+
+}
+
+.resultado-profissao strong{
+
+    color:#7ddcff;
+
+}
+
+.barra-profissao{
+
+    height:7px;
+
+    background:#202b4d;
+
+    border-radius:20px;
+
+    margin-top:8px;
+
+    overflow:hidden;
+
+}
+
+.barra-profissao div{
+
+    height:100%;
+
+    background:
+    linear-gradient(90deg,#4facfe,#00f2fe);
+
+}
+
+
+/* ================================
+   TELA DE AGRADECIMENTO
+================================ */
+
+#agradecimento{
+
+    display:none;
+
+    text-align:center;
+
+    animation:aparecer 0.8s ease;
+
+}
+
+.agradecimento-icone{
+
+    font-size:75px;
+
+    margin-bottom:15px;
+
+    animation:flutuar 2s ease-in-out infinite;
+
+}
+
+#agradecimento h1{
+
+    font-size:34px;
+
+    margin-bottom:12px;
+
+}
+
+#agradecimento h2{
+
+    color:#66ddff;
+
+    font-size:22px;
+
+    margin-bottom:25px;
+
+}
+
+#agradecimento p{
+
+    color:#cbd5f0;
+
+    line-height:1.7;
+
+    font-size:16px;
+
+    max-width:600px;
+
+    margin:0 auto 15px;
+
+}
+
+#agradecimento strong{
+
+    color:#66ddff;
+
+}
+
+.mensagem-final{
+
+    margin:30px auto 20px;
+
+    padding:18px;
+
+    max-width:550px;
+
+    background:rgba(79,172,254,0.12);
+
+    border:1px solid rgba(79,172,254,0.3);
+
+    border-radius:18px;
+
+    font-size:20px;
+
+}
+
+.mensagem-final span{
+
+    color:#7ddcff;
+
+}
+
+.frase-final{
+
+    font-size:17px !important;
+
+    font-weight:bold;
+
+}
+
+
+/* ================================
+   ANIMAÇÕES
+================================ */
+
+@keyframes aparecer{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(25px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+    }
+
+}
+
+@keyframes flutuar{
+
+    0%,100%{
+
+        transform:translateY(0);
+
+    }
+
+    50%{
+
+        transform:translateY(-10px);
+
+    }
+
+}
+
+
+/* ================================
+   CELULAR
+================================ */
+
+@media(max-width:600px){
+
+    .quiz-box{
+
+        padding:22px;
+
+    }
+
+    .titulo h1{
+
+        font-size:27px;
+
+    }
+
+    .pergunta{
+
+        font-size:21px;
+
+    }
+
+    #resultado h2{
+
+        font-size:24px;
+
+    }
+
+    #profissaoPrincipal{
+
+        font-size:24px;
+
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<div class="container">
+
+
+    <!-- TÍTULO -->
+
+    <div class="titulo">
+
+        <h1>🔮 Espelho do Futuro</h1>
+
+        <p>
+            Descubra quais profissões combinam com você.
+        </p>
+
+    </div>
+
+
+    <div class="quiz-box">
+
+
+        <!-- =================================
+             QUIZ
+        ================================== -->
+
+        <div id="quiz">
+
+
+            <div class="progresso">
+
+                <div
+                    class="progresso-barra"
+                    id="barra">
+                </div>
+
+            </div>
+
+
+            <div
+                class="pergunta-numero"
+                id="numeroPergunta">
+
+                PERGUNTA 1 DE 8
+
+            </div>
+
+
+            <h2
+                class="pergunta"
+                id="textoPergunta">
+            </h2>
+
+
+            <div
+                class="alternativas"
+                id="alternativas">
+            </div>
+
+
+            <button
+                class="botao"
+                id="botaoContinuar"
+                disabled>
+
+                Continuar →
+
+            </button>
+
+
+        </div>
+
+
+
+        <!-- =================================
+             RESULTADO
+        ================================== -->
+
+        <div id="resultado">
+
+
+            <div class="icone-resultado">
+
+                ✨
+
+            </div>
+
+
+            <h2>
+
+                Seu futuro profissional
+                pode estar aqui!
+
+            </h2>
+
+
+            <div id="profissaoPrincipal">
+
+            </div>
+
+
+            <p
+                class="descricao"
+                id="descricaoResultado">
+
+            </p>
+
+
+            <h3>
+
+                Outras profissões que combinam
+                com você:
+
+            </h3>
+
+
+            <div
+                class="lista-resultados"
+                id="listaResultados">
+
+            </div>
+
+
+            <button
+                class="botao"
+                onclick="mostrarAgradecimento()">
+
+                ✨ Finalizar experiência
+
+            </button>
+
+
+        </div>
+
+
+
+        <!-- =================================
+             AGRADECIMENTO
+        ================================== -->
+
+        <div id="agradecimento">
+
+
+            <div class="agradecimento-icone">
+
+                ✨
+
+            </div>
+
+
+            <h1>
+
+                Obrigado por participar! 💙
+
+            </h1>
+
+
+            <h2>
+
+                O futuro começa com uma escolha.
+
+            </h2>
+
+
+            <p>
+
+                Agradecemos por viver essa experiência
+                com o <strong>Espelho do Futuro</strong>.
+
+            </p>
+
+
+            <p>
+
+                Esperamos que essa jornada tenha ajudado
+                você a conhecer um pouco mais sobre seus
+                interesses, talentos e possibilidades
+                para o futuro.
+
+            </p>
+
+
+            <div class="mensagem-final">
+
+                🔮
+
+                <span>
+                    Seu futuro ainda está sendo escrito.
+                </span>
+
+            </div>
+
+
+            <p class="frase-final">
+
+                Continue explorando, aprendendo e
+                acreditando no seu potencial!
+
+            </p>
+
+
+            <button
+                class="botao"
+                onclick="voltarInicio()">
+
+                🏠 Voltar ao início
+
+            </button>
+
+
+        </div>
+
+
+    </div>
+
+</div>
+
+
+
+<script>
+
+
+/* ============================================
+   ÁREAS
+============================================ */
+
+const areas = {
+
+
+    tecnologia:{
+
+        nome:"Tecnologia",
+
+        profissaoPrincipal:
+        "Desenvolvedor de Software",
+
+        icone:"💻",
+
+        descricao:
+        "Você demonstra facilidade com tecnologia, lógica, resolução de problemas e inovação. Profissões ligadas ao desenvolvimento e à tecnologia podem combinar muito com seu perfil."
+
+    },
+
+
+    saude:{
+
+        nome:"Saúde",
+
+        profissaoPrincipal:
+        "Profissional da Saúde",
+
+        icone:"🩺",
+
+        descricao:
+        "Seu perfil demonstra empatia, atenção às pessoas e interesse em contribuir para o bem-estar. A área da saúde pode oferecer caminhos interessantes para você."
+
+    },
+
+
+    criatividade:{
+
+        nome:"Criatividade",
+
+        profissaoPrincipal:
+        "Designer",
+
+        icone:"🎨",
+
+        descricao:
+        "Você demonstra criatividade, imaginação e interesse em transformar ideias em algo visual e interessante. Áreas criativas podem combinar muito com você."
+
+    },
+
+
+    ciencia:{
+
+        nome:"Ciência",
+
+        profissaoPrincipal:
+        "Pesquisador Científico",
+
+        icone:"🔬",
+
+        descricao:
+        "Você demonstra curiosidade, interesse em descobrir como as coisas funcionam e vontade de aprender. A ciência pode ser uma excelente área para explorar."
+
+    },
+
+
+    negocios:{
+
+        nome:"Negócios",
+
+        profissaoPrincipal:
+        "Administrador",
+
+        icone:"💼",
+
+        descricao:
+        "Seu perfil apresenta características de liderança, organização e tomada de decisões. Administração e empreendedorismo podem ser caminhos interessantes."
+
+    },
+
+
+    engenharia:{
+
+        nome:"Engenharia",
+
+        profissaoPrincipal:
+        "Engenheiro",
+
+        icone:"⚙️",
+
+        descricao:
+        "Você demonstra interesse em resolver problemas, construir soluções e entender como as coisas funcionam. A engenharia pode combinar com seu perfil."
+
+    },
+
+
+    humanas:{
+
+        nome:"Humanas",
+
+        profissaoPrincipal:
+        "Professor",
+
+        icone:"📚",
+
+        descricao:
+        "Você demonstra interesse por pessoas, comunicação, sociedade e conhecimento. Profissões da área de humanas podem combinar bastante com suas características."
+
+    },
+
+
+    ambiente:{
+
+        nome:"Meio Ambiente",
+
+        profissaoPrincipal:
+        "Engenheiro Ambiental",
+
+        icone:"🌱",
+
+        descricao:
+        "Você demonstra preocupação com o mundo ao seu redor e interesse pela natureza e sustentabilidade. Profissões ambientais podem ser uma ótima escolha."
+
+    }
+
+};
+
+
+
+/* ============================================
+   PERGUNTAS
+============================================ */
+
+const perguntas = [
+
+
+{
+
+    texto:
+    "O que você mais gosta de fazer?",
+
+    alternativas:[
+
+        ["💻 Mexer com tecnologia","tecnologia"],
+
+        ["🎨 Criar coisas","criatividade"],
+
+        ["🗣️ Conversar e ajudar pessoas","humanas"],
+
+        ["🔬 Descobrir e pesquisar","ciencia"],
+
+        ["📊 Organizar e administrar","negocios"],
+
+        ["⚙️ Construir e resolver problemas","engenharia"]
+
+    ]
+
+},
+
+
+{
+
+    texto:
+    "Em um trabalho em grupo, você geralmente...",
+
+    alternativas:[
+
+        ["👑 Assume a liderança","negocios"],
+
+        ["💡 Dá ideias criativas","criatividade"],
+
+        ["🤝 Ajuda a equipe","humanas"],
+
+        ["🔎 Analisa os detalhes","ciencia"],
+
+        ["📋 Organiza as tarefas","tecnologia"],
+
+        ["🔧 Coloca a mão na massa","engenharia"]
+
+    ]
+
+},
+
+
+{
+
+    texto:
+    "Qual matéria você mais gosta?",
+
+    alternativas:[
+
+        ["📐 Matemática","engenharia"],
+
+        ["🧪 Química/Biologia","ciencia"],
+
+        ["📚 Português","humanas"],
+
+        ["🌎 História/Geografia","ambiente"],
+
+        ["💻 Informática","tecnologia"],
+
+        ["🎨 Artes","criatividade"]
+
+    ]
+
+},
+
+
+{
+
+    texto:
+    "Qual dessas atividades parece mais interessante?",
+
+    alternativas:[
+
+        ["📱 Criar um aplicativo","tecnologia"],
+
+        ["🩺 Cuidar de uma pessoa","saude"],
+
+        ["📢 Criar uma campanha publicitária","criatividade"],
+
+        ["🔬 Fazer uma pesquisa científica","ciencia"],
+
+        ["💼 Administrar uma empresa","negocios"],
+
+        ["🏗️ Projetar uma construção","engenharia"]
+
+    ]
+
+},
+
+
+{
+
+    texto:
+    "Qual característica combina mais com você?",
+
+    alternativas:[
+
+        ["🧠 Raciocínio lógico","tecnologia"],
+
+        ["❤️ Empatia","saude"],
+
+        ["🎨 Criatividade","criatividade"],
+
+        ["🔍 Curiosidade","ciencia"],
+
+        ["👔 Liderança","negocios"],
+
+        ["🛠️ Praticidade","engenharia"]
+
+    ]
+
+},
+
+
+{
+
+    texto:
+    "Onde você gostaria de trabalhar?",
+
+    alternativas:[
+
+        ["🖥️ Empresa de tecnologia","tecnologia"],
+
+        ["🏥 Hospital ou clínica","saude"],
+
+        ["🏢 Empresa ou negócio próprio","negocios"],
+
+        ["🧪 Laboratório","ciencia"],
+
+        ["🎬 Estúdio ou agência","criatividade"],
+
+        ["🏗️ Obras e projetos","engenharia"]
+
+    ]
+
+},
+
+
+{
+
+    texto:
+    "O que mais te motiva em uma profissão?",
+
+    alternativas:[
+
+        ["💰 Ter boas oportunidades financeiras","negocios"],
+
+        ["❤️ Ajudar pessoas","saude"],
+
+        ["🚀 Inovar e criar coisas novas","tecnologia"],
+
+        ["🧠 Aprender constantemente","ciencia"],
+
+        ["👑 Liderar e tomar decisões","negocios"],
+
+        ["🌎 Causar impacto no meio ambiente","ambiente"]
+
+    ]
+
+},
+
+
+{
+
+    texto:
+    "Se você pudesse escolher um projeto para fazer hoje, qual seria?",
+
+    alternativas:[
+
+        ["🤖 Criar uma inteligência artificial","tecnologia"],
+
+        ["🩺 Desenvolver algo para ajudar pacientes","saude"],
+
+        ["📱 Criar uma campanha para uma marca","criatividade"],
+
+        ["🔬 Fazer uma descoberta científica","ciencia"],
+
+        ["💼 Criar e administrar uma empresa","negocios"],
+
+        ["🏗️ Projetar uma casa ou edifício","engenharia"]
+
+    ]
+
+}
+
+];
+
+
+
+/* ============================================
+   PROFISSÕES
+============================================ */
+
+const profissoes = {
+
+
+    tecnologia:[
+
+        "Desenvolvedor de Software",
+
+        "Engenheiro de Software",
+
+        "Cientista de Dados",
+
+        "Analista de Sistemas",
+
+        "Especialista em Inteligência Artificial"
+
+    ],
+
+
+    saude:[
+
+        "Médico",
+
+        "Enfermeiro",
+
+        "Fisioterapeuta",
+
+        "Nutricionista",
+
+        "Biomédico"
+
+    ],
+
+
+    criatividade:[
+
+        "Designer",
+
+        "UX/UI Designer",
+
+        "Publicitário",
+
+        "Fotógrafo",
+
+        "Diretor de Arte"
+
+    ],
+
+
+    ciencia:[
+
+        "Pesquisador",
+
+        "Biólogo",
+
+        "Químico",
+
+        "Cientista",
+
+        "Biomédico"
+
+    ],
+
+
+    negocios:[
+
+        "Administrador",
+
+        "Empreendedor",
+
+        "Economista",
+
+        "Contador",
+
+        "Gestor de Empresas"
+
+    ],
+
+
+    engenharia:[
+
+        "Engenheiro Civil",
+
+        "Engenheiro Mecânico",
+
+        "Engenheiro Elétrico",
+
+        "Engenheiro de Produção",
+
+        "Arquiteto"
+
+    ],
+
+
+    humanas:[
+
+        "Professor",
+
+        "Advogado",
+
+        "Jornalista",
+
+        "Historiador",
+
+        "Assistente Social"
+
+    ],
+
+
+    ambiente:[
+
+        "Engenheiro Ambiental",
+
+        "Biólogo",
+
+        "Agrônomo",
+
+        "Geógrafo",
+
+        "Gestor Ambiental"
+
+    ]
+
+};
+
+
+
+/* ============================================
+   PONTUAÇÃO
+============================================ */
+
+let perguntaAtual = 0;
+
+let respostaSelecionada = null;
+
+
+let pontos = {
+
+    tecnologia:0,
+
+    saude:0,
+
+    criatividade:0,
+
+    ciencia:0,
+
+    negocios:0,
+
+    engenharia:0,
+
+    humanas:0,
+
+    ambiente:0
+
+};
+
+
+
+/* ============================================
+   ELEMENTOS
+============================================ */
+
+const textoPergunta =
+document.getElementById("textoPergunta");
+
+const alternativas =
+document.getElementById("alternativas");
+
+const numeroPergunta =
+document.getElementById("numeroPergunta");
+
+const botaoContinuar =
+document.getElementById("botaoContinuar");
+
+const barra =
+document.getElementById("barra");
+
+
+
+/* ============================================
+   MOSTRAR PERGUNTA
+============================================ */
+
+function mostrarPergunta(){
+
+
+    const pergunta =
+    perguntas[perguntaAtual];
+
+
+    textoPergunta.textContent =
+    pergunta.texto;
+
+
+    numeroPergunta.textContent =
+    `PERGUNTA ${perguntaAtual + 1} DE ${perguntas.length}`;
+
+
+    alternativas.innerHTML = "";
+
+
+    respostaSelecionada = null;
+
+
+    botaoContinuar.disabled = true;
+
+
+    barra.style.width =
+    ((perguntaAtual + 1) /
+    perguntas.length * 100) + "%";
+
+
+    pergunta.alternativas.forEach(
+    (alternativa)=>{
+
+
+        const botao =
+        document.createElement("button");
+
+
+        botao.className =
+        "alternativa";
+
+
+        botao.textContent =
+        alternativa[0];
+
+
+        botao.onclick = function(){
+
+
+            document
+            .querySelectorAll(".alternativa")
+            .forEach(btn =>
+            btn.classList.remove(
+                "selecionada"
+            ));
+
+
+            botao.classList.add(
+                "selecionada"
+            );
+
+
+            respostaSelecionada =
+            alternativa[1];
+
+
+            botaoContinuar.disabled =
+            false;
+
+        };
+
+
+        alternativas.appendChild(
+            botao
+        );
+
+
+    });
+
+}
+
+
+
+/* ============================================
+   CONTINUAR
+============================================ */
+
+botaoContinuar.addEventListener(
+"click",
+()=>{
+
+
+    if(!respostaSelecionada){
+
+        return;
+
+    }
+
+
+    pontos[
+        respostaSelecionada
+    ]++;
+
+
+    perguntaAtual++;
+
+
+    if(
+        perguntaAtual <
+        perguntas.length
+    ){
+
+        mostrarPergunta();
+
+    }
+
+    else{
+
+        mostrarResultado();
+
+    }
+
+});
+
+
+
+/* ============================================
+   RESULTADO
+============================================ */
+
+function mostrarResultado(){
+
+
+    document
+    .getElementById("quiz")
+    .style.display = "none";
+
+
+    document
+    .getElementById("resultado")
+    .style.display = "block";
+
+
+    const ranking =
+    Object.entries(pontos)
+    .sort(
+        (a,b)=>b[1]-a[1]
+    );
+
+
+    const melhorArea =
+    ranking[0][0];
+
+
+    const dados =
+    areas[melhorArea];
+
+
+    document
+    .querySelector(".icone-resultado")
+    .textContent =
+    dados.icone;
+
+
+    document
+    .getElementById(
+        "profissaoPrincipal"
+    )
+    .textContent =
+    dados.profissaoPrincipal;
+
+
+    document
+    .getElementById(
+        "descricaoResultado"
+    )
+    .textContent =
+    dados.descricao;
+
+
+    const lista =
+    document.getElementById(
+        "listaResultados"
+    );
+
+
+    lista.innerHTML = "";
+
+
+    const melhoresAreas =
+    ranking.slice(0,3);
+
+
+    melhoresAreas.forEach(
+    (item,index)=>{
+
+
+        const area =
+        item[0];
+
+
+        const pontosArea =
+        item[1];
+
+
+        const porcentagem =
+        Math.round(
+            (pontosArea /
+            perguntas.length) *
+            100
+        );
+
+
+        const profissao =
+        profissoes[area][0];
+
+
+        const div =
+        document.createElement(
+            "div"
+        );
+
+
+        div.className =
+        "resultado-profissao";
+
+
+        div.innerHTML = `
+
+            <strong>
+                ${index + 1}º ${profissao}
+            </strong>
+
+            <br>
+
+            <small>
+                Área: ${areas[area].nome}
+            </small>
+
+            <div class="barra-profissao">
+
+                <div
+                    style="width:${porcentagem}%">
+                </div>
+
+            </div>
+
+            <small>
+                ${porcentagem}% de afinidade
+            </small>
+
+        `;
+
+
+        lista.appendChild(div);
+
+
+    });
+
+}
+
+
+
+/* ============================================
+   TELA DE AGRADECIMENTO
+============================================ */
+
+function mostrarAgradecimento(){
+
+
+    document
+    .getElementById("resultado")
+    .style.display = "none";
+
+
+    document
+    .getElementById("agradecimento")
+    .style.display = "block";
+
+
+}
+
+
+
+/* ============================================
+   VOLTAR AO INÍCIO
+============================================ */
+
+function voltarInicio(){
+
+
+    perguntaAtual = 0;
+
+
+    respostaSelecionada = null;
+
+
+    Object.keys(pontos)
+    .forEach(area=>{
+
+        pontos[area] = 0;
+
+    });
+
+
+    document
+    .getElementById(
+        "agradecimento"
+    )
+    .style.display = "none";
+
+
+    document
+    .getElementById(
+        "quiz"
+    )
+    .style.display = "block";
+
+
+    mostrarPergunta();
+
+}
+
+
+
+/* ============================================
+   INICIAR
+============================================ */
+
+mostrarPergunta();
+
+</script>
+
+
+</body>
+
+</html>

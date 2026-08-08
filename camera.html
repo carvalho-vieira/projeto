@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Scanner Facial - Espelho do Futuro</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+
+    min-height:100vh;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    background:
+    linear-gradient(
+        135deg,
+        #050816,
+        #081B33,
+        #0B2447
+    );
+
+    color:white;
+
+}
+
+.container{
+
+    width:90%;
+    max-width:650px;
+
+    text-align:center;
+
+}
+
+h1{
+
+    color:#65d6ff;
+
+    margin-bottom:10px;
+
+}
+
+.subtitulo{
+
+    opacity:.7;
+
+    margin-bottom:25px;
+
+}
+
+
+/* ================================
+   CÂMERA
+================================ */
+
+.camera-box{
+
+    position:relative;
+
+    width:100%;
+
+    aspect-ratio:4/3;
+
+    background:#000;
+
+    border-radius:25px;
+
+    overflow:hidden;
+
+    border:2px solid #00B7FF;
+
+    box-shadow:
+    0 0 20px #00B7FF55,
+    0 0 60px #00B7FF22;
+
+}
+
+
+/* VÍDEO */
+
+#video{
+
+    width:100%;
+    height:100%;
+
+    object-fit:cover;
+
+    transform:scaleX(-1);
+
+}
+
+
+/* ================================
+   LINHA DO SCANNER
+================================ */
+
+.scanner{
+
+    position:absolute;
+
+    width:100%;
+
+    height:3px;
+
+    background:#00B7FF;
+
+    box-shadow:
+    0 0 10px #00B7FF,
+    0 0 25px #00B7FF;
+
+    animation:scanner 2.5s linear infinite;
+
+}
+
+@keyframes scanner{
+
+    0%{
+        top:0;
+    }
+
+    50%{
+        top:100%;
+    }
+
+    100%{
+        top:0;
+    }
+
+}
+
+
+/* ================================
+   STATUS
+================================ */
+
+#status{
+
+    margin-top:20px;
+
+    color:#65d6ff;
+
+    font-size:17px;
+
+}
+
+
+/* ================================
+   BOTÃO
+================================ */
+
+#capturar{
+
+    margin-top:20px;
+
+    padding:15px 35px;
+
+    border:none;
+
+    border-radius:40px;
+
+    background:#00B7FF;
+
+    color:white;
+
+    font-size:16px;
+
+    font-weight:bold;
+
+    cursor:pointer;
+
+    box-shadow:0 0 20px #00B7FF55;
+
+}
+
+#capturar:hover{
+
+    transform:translateY(-3px);
+
+    box-shadow:0 0 30px #00B7FF;
+
+}
+
+
+/* ================================
+   FOTO CAPTURADA
+================================ */
+
+#foto{
+
+    #continuar{
+
+    display:none;
+
+    margin:25px auto 30px;
+
+    padding:15px 45px;
+
+    border:none;
+
+    border-radius:40px;
+
+    background:#00B7FF;
+
+    color:white;
+
+    font-size:16px;
+
+    font-weight:bold;
+
+    cursor:pointer;
+
+    box-shadow:
+    0 0 15px #00B7FF,
+    0 0 35px rgba(0,183,255,.4);
+
+    transition:.3s;
+
+}
+
+#continuar:hover{
+
+    transform:translateY(-4px);
+
+    box-shadow:
+    0 0 25px #00B7FF,
+    0 0 50px rgba(0,183,255,.6);
+
+}
+
+}
+
+
+/* CANVAS INVISÍVEL */
+
+#canvas{
+
+    display:none;
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<div class="container">
+
+    <h1>ESPelho DO FUTURO</h1>
+
+    <p class="subtitulo">
+        Posicione seu rosto diante da câmera
+    </p>
+
+
+    <!-- ==========================
+         CÂMERA
+    =========================== -->
+
+    <div class="camera-box">
+
+        <video
+            id="video"
+            autoplay
+            playsinline>
+        </video>
+
+        <div class="scanner"></div>
+
+    </div>
+
+
+    <!-- CANVAS -->
+
+    <canvas id="canvas"></canvas>
+
+
+    <!-- STATUS -->
+
+    <p id="status">
+        🔍 Câmera pronta...
+    </p>
+
+
+    <!-- BOTÃO -->
+
+    <button id="capturar">
+    📸 TIRAR FOTO
+</button>
+
+<img
+    id="foto"
+    alt="Foto capturada">
+
+<br>
+
+<button id="continuar" style="display:none;">
+    CONTINUAR →
+</button>
+
+</div>
+
+
+<script>
+
+
+// ==========================================
+// PEGAR OS ELEMENTOS DA PÁGINA
+// ==========================================
+
+const video =
+document.getElementById("video");
+
+const canvas =
+document.getElementById("canvas");
+
+const foto =
+document.getElementById("foto");
+
+const botao =
+document.getElementById("capturar");
+
+const status =
+document.getElementById("status");
+
+
+// ==========================================
+// ABRIR A CÂMERA
+// ==========================================
+
+navigator.mediaDevices
+.getUserMedia({
+
+    video:true,
+
+    audio:false
+
+})
+
+.then(function(stream){
+
+    // Coloca a câmera dentro do vídeo
+
+    video.srcObject = stream;
+
+    status.innerHTML =
+    "🟢 Câmera funcionando!";
+
+})
+
+.catch(function(error){
+
+    console.error(error);
+
+    status.innerHTML =
+    "❌ Não foi possível acessar a câmera.";
+
+    status.style.color="#FF4444";
+
+});
+
+
+// ==========================================
+// BOTÃO TIRAR FOTO
+// ==========================================
+
+botao.addEventListener("click",function(){
+
+
+    // Verifica se a câmera já carregou
+
+    if(video.videoWidth === 0){
+
+        alert(
+            "A câmera ainda está carregando. Espere alguns segundos."
+        );
+
+        return;
+
+    }
+
+
+    // Define o tamanho da foto
+
+    canvas.width =
+    video.videoWidth;
+
+    canvas.height =
+    video.videoHeight;
+
+
+    // Pega o desenho do canvas
+
+    const contexto =
+    canvas.getContext("2d");
+
+
+    // Espelha a foto para ficar igual
+    // ao que aparece na câmera
+
+    contexto.translate(
+        canvas.width,
+        0
+    );
+
+    contexto.scale(-1,1);
+
+
+    // Desenha a imagem da câmera
+
+    contexto.drawImage(
+
+        video,
+
+        0,
+
+        0,
+
+        canvas.width,
+
+        canvas.height
+
+    );
+
+
+    // Converte para imagem
+
+    const imagem =
+    canvas.toDataURL(
+        "image/jpeg",
+        0.90
+    );
+
+
+    // Mostra a foto
+
+    foto.src = imagem;
+
+    foto.style.display =
+    "block";
+
+
+    // Salva no navegador
+
+    localStorage.setItem(
+        "fotoRosto",
+        imagem
+    );
+
+
+    // Muda o texto
+
+    status.innerHTML =
+    "✅ Foto capturada!";
+
+    status.style.color =
+    "#00FF88";
+
+
+    // Muda o botão
+
+    botao.innerHTML =
+    "✅ FOTO CAPTURADA";
+
+    const continuar =
+document.getElementById("continuar");
+
+continuar.style.display = "block";
+
+
+});
+
+continuar.addEventListener("click", function(){
+
+    window.location.href = "perguntas.html";
+
+});
+
+</script>
+
+</body>
+
+</html>
